@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ name }} - Virtual File System{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="header">
+        <h1>File Viewer</h1>
+        <p>View and edit your file content</p>
+    </div>
+
+    <div class="main-content">
+        <!-- File Information -->
+        <div class="file-header">
+            <h2 class="file-title">{{ name }}</h2>
+            <div class="file-meta">
+                <strong>Last Updated:</strong> {{ timestamp }}
+            </div>
+        </div>
+
+        <!-- File Content Display -->
+        <div class="section">
+            <h3 class="section-title">File Content</h3>
+            <pre class="file-content">{{ content }}</pre>
+        </div>
+
+        <!-- Append Content Section -->
+        <div class="section">
+            <h3 class="section-title">Edit Content</h3>
+            <div class="form-container">
+                <form action="/append/{{ name }}" method="POST">
+                    <div class="form-group">
+                        <label for="append-content" class="form-label"></label>
+                        <textarea id="append-content" name="content" class="form-textarea" required">{{content}}</textarea>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <button type="submit" class="btn btn-success">Edit Content</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit File Section -->
+        <div class="section">
+            <h3 class="section-title">Replace Content</h3>
+            <div class="form-container">
+                <form action="/edit/{{ name }}" method="POST">
+                    <div class="form-group">
+                        <label for="edit-content" class="form-label">New Content</label>
+                        <textarea name="content" id="edit-content" class="form-textarea" required placeholder="Enter new content to replace existing content..."></textarea>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-bar">
+            <a href="/history/{{ name }}" class="btn btn-secondary">View History</a>
+            <a href="/" class="back-link">Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

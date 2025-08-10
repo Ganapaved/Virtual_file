@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}History of {{ name }} - Virtual File System{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="header">
+        <h1>File History</h1>
+        <p>View and revert to previous versions</p>
+    </div>
+
+    <div class="main-content">
+        <!-- File Information -->
+        <div class="file-header">
+            <h2 class="file-title">{{ name }}</h2>
+            <div class="file-meta">
+                <strong>Version History:</strong> {{ versions|length }} version(s) available
+            </div>
+        </div>
+
+        <!-- History List -->
+        <div class="section">
+            <h3 class="section-title">Version History</h3>
+            {% if versions %}
+                <ul class="history-list">
+                    {% for version in versions %}
+                        <li class="history-item">
+                            <div class="history-header">
+                                <span class="history-timestamp">{{ version.timestamp }}</span>
+                                <form action="/revert/{{ name }}/{{ loop.index0 }}" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-danger btn-small">Revert to this Version</button>
+                                </form>
+                            </div>
+                            <div class="history-content">{{ version.content }}</div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                    <p>No version history available for this file.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Actions -->
+        <div class="action-bar">
+            <a href="/view/{{ name }}" class="btn btn-primary">Back to File</a>
+            <a href="/" class="back-link">Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
